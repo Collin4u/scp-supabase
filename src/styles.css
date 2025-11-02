@@ -1,0 +1,262 @@
+/* Modern SCP Archive theme */
+@import "modern-normalize/modern-normalize.css";
+
+:root {
+  --bg: #0a0c10;
+  --card: #161b22;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --accent: #58a6ff;
+  --danger: #f85149;
+  --border: #30363d;
+  --radius: 10px;
+  --shadow: 0 6px 14px rgba(0,0,0,0.3);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+/* Layout */
+.shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--card);
+  padding: 12px 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.links {
+  display: flex;
+  gap: 10px;
+}
+
+/* Buttons & Links */
+.pill {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.2s ease-in-out;
+}
+.pill:hover {
+  filter: brightness(1.2);
+}
+
+.secondary {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+.secondary:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.danger {
+  background: var(--danger);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+.danger:hover {
+  opacity: 0.85;
+}
+
+/* Grid Layout */
+.content {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+@media (max-width: 800px) {
+  .content {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Cards */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+.card.soft {
+  background: #1b2029;
+}
+
+/* Tables */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.table th, .table td {
+  padding: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.table th {
+  text-align: left;
+  color: var(--muted);
+}
+.table tr:hover {
+  background: rgba(255,255,255,0.05);
+}
+
+/* Inputs */
+.input, .textarea, .file {
+  width: 100%;
+  background: #0d1117;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+.textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+.label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Menu */
+.menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.linkrow {
+  display: block;
+  padding: 8px 10px;
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: var(--text);
+}
+.linkrow:hover, .linkrow[aria-current="page"] {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--accent);
+}
+
+/* SCP Cards */
+.masonry {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+}
+.linkcard {
+  text-decoration: none;
+  color: inherit;
+}
+.poster {
+  width: 100%;
+  border-radius: var(--radius) var(--radius) 0 0;
+  display: block;
+}
+.card-body {
+  padding: 10px;
+}
+.item {
+  font-weight: 700;
+  font-size: 16px;
+}
+.chip {
+  display: inline-block;
+  background: rgba(88,166,255,0.15);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 12px;
+  margin-top: 4px;
+}
+.teaser {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+/* Detail Page */
+.doc-img {
+  width: 100%;
+  border-radius: var(--radius);
+  margin-bottom: 16px;
+}
+.doc-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.doc section {
+  margin-bottom: 16px;
+}
+.doc p {
+  line-height: 1.6;
+}
+
+/* Footer */
+.foot {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Admin Form Layout */
+.form-grid {
+  display: grid;
+  gap: 12px;
+}
+.row {
+  display: grid;
+  gap: 12px;
+}
+@media (min-width: 800px) {
+  .row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.thumb {
+  max-width: 240px;
+  border-radius: var(--radius);
+  margin-top: 8px;
+  display: block;
+}
